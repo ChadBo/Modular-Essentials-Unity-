@@ -1,0 +1,37 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class InputManager : MonoBehaviour
+{
+//Reference to the scene’s PlayerInput component.
+    private PlayerInput pi;
+
+//References to the InputActions asset individual actions.
+    public static InputAction action1;
+    public static InputAction action2;
+    public static InputAction action3;
+
+//The value of each input, expressed as a float, vector, etc.
+    public static float action1Value;
+    public static float action2Value;
+    public static float action3Value;
+
+    private void Awake() //Assigns all references.
+    {
+        pi = GetComponent<PlayerInput>();
+
+    //The string is the name of the corresponding InputAction
+        action1 = pi.actions["ActionOne"];
+        action2 = pi.actions["ActionTwo"];
+        action3 = pi.actions["ActionThree"];
+    }
+
+
+    private void Update() //Updates the value of each input
+    {
+        action1Value = action1.ReadValue<float>();
+        action2Value = action2.ReadValue<float>();
+        action3Value = action3.ReadValue<float>();
+    }
+}
+
